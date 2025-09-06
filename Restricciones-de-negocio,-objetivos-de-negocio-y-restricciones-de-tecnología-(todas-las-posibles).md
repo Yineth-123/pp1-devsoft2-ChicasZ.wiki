@@ -104,26 +104,26 @@ Sistema completo en 12 meses.
 
 * *Descripción: La plataforma de desarrollo y ejecución será Python.
 
-Justificación: El equipo disponible domina esta tecnología.
+* Justificación: El equipo disponible domina esta tecnología.
 
-Impacto en la arquitectura: El diseño debe ajustarse al ecosistema de Python (frameworks, librerías, orquestadores compatibles).
+*  Impacto en la arquitectura: El diseño debe ajustarse al ecosistema de Python (frameworks, librerías, orquestadores compatibles).
 
-Restricción tecnológica 2
+* Restricción tecnológica 2*
 
-Usuario que expresa esta restricción: Dirección de tecnología de ABC.
+* Usuario que expresa esta restricción: Dirección de tecnología de ABC.
 
-Descripción: La base de datos será PostgreSQL.
+* Descripción: La base de datos será PostgreSQL.
 
-Justificación: Elección estratégica por estabilidad, escalabilidad y costo.
+* Justificación: Elección estratégica por estabilidad, escalabilidad y costo.
 
-Impacto en la arquitectura: Se debe diseñar el modelo de datos optimizado para PostgreSQL y aprovechar extensiones de geolocalización, particionamiento y replicación.
+* Impacto en la arquitectura: Se debe diseñar el modelo de datos optimizado para PostgreSQL y aprovechar extensiones de geolocalización, particionamiento y replicación.
 
-Restricción tecnológica 3
+*Restricción tecnológica 3*
 
-Usuario que expresa esta restricción: Dirección de tecnología de ABC.
+* Usuario que expresa esta restricción: Dirección de tecnología de ABC.
 
-Descripción: La herramienta de desarrollo será Visual Studio Code.
+* Descripción: La herramienta de desarrollo será Visual Studio Code.
 
-Justificación: Estándar de la organización y alineación con Python.
+* Justificación: Estándar de la organización y alineación con Python.
 
-Impacto en la arquitectura: Bajo impacto directo, pero refuerza la necesidad de que todo el ecosistema sea compatible con VS Code (plugins, integraciones CI/CD).
+* Impacto en la arquitectura: Bajo impacto directo, pero refuerza la necesidad de que todo el ecosistema sea compatible con VS Code (plugins, integraciones CI/CD).
