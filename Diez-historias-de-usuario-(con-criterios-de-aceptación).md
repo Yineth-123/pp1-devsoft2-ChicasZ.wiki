@@ -67,11 +67,11 @@
 * Como usuario en LATAM quiero usar el sistema en mi idioma y horario para operar sin fricción.
 * *Criterios:* i18n; formatos locales; multimoneda en facturación.
 
-* HU-10- Como operador de la central, quiero ser notificado si un cliente pierde conexión con el sistema, para tomar acción de inmediato.
+*HU-10- Como operador de la central, quiero ser notificado si un cliente pierde conexión con el sistema, para tomar acción de inmediato.
 
 * *Criterios de aceptación:* Se debe enviar una alarma a la central en menos de 1 segundo si se pierde la conexión.
 
-*La alarma debe visualizarse en un mapa.
+La alarma debe visualizarse en un mapa.
 
 ---
 
