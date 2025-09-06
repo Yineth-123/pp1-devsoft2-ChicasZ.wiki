@@ -18,72 +18,6 @@
 
 ---
 
-## 2) Requerimientos Funcionales (RF)
-
-1. *RF-01 Gestión de cuentas y autenticación*: registro, login, recuperación de acceso y cierre de sesión con MFA opcional/obligatorio según riesgo.
-2. *RF-02 Gestión de ubicaciones*: crear/editar/eliminar ubicaciones (hogar, oficina, casa de padres), direcciones y zonas.
-3. *RF-03 Gestión de dispositivos*: alta/baja/configuración de sensores (puerta/ventana, temperatura/humedad, CO₂, humo, gas) y wearables/signos vitales.
-4. *RF-04 Motor de reglas*: definir, activar, desactivar y versionar reglas por ubicación (condiciones/umbrales/horarios/ocupación).
-5. *RF-05 Procesamiento de señales*: ingestión y correlación en tiempo casi real; encolado y deduplicación de eventos.
-6. *RF-06 Notificaciones: envío de **SMS, **llamadas automáticas, **push* y *email*; plantillas multilenguaje.
-7. *RF-07 Integración con autoridades*: despacho/derivación a policía, bomberos y emergencias (APIs, IVR, o convenios locales).
-8. *RF-08 Botón de pánico*: disparo desde dispositivo físico o app, con alta disponibilidad, geolocalización y escalado de respuesta.
-9. *RF-09 Tablero del usuario*: vista de ubicaciones, estado en vivo, eventos de las últimas 24 h, reglas activas y auditoría.
-10. *RF-10 Operación central*: consola 7x24 para operadores: monitoreo en vivo, colas de eventos, reglas globales, reportes y KPIs.
-11. *RF-11 Auditoría y trazabilidad*: bitácoras de acceso, cambios en reglas, acciones de operador y envíos de notificación.
-12. *RF-12 Internacionalización*: soportar múltiples idiomas/formatos y zonas horarias para operación en ≥10 países.
-13. *RF-13 Gestión de planes y facturación*: planes básicos/avanzados, métodos de pago, prorrateo, facturas, retenciones locales (por país).
-14. *RF-14 Soporte y casos*: creación de tickets, SLA internos, base de conocimiento.
-
-> *Nota:* se enumeran >10 para cubrir el alcance total; los 10 mínimos requeridos quedan satisfechos con RF-01…RF-10.
-
-
-## 3) Requerimientos No Funcionales (RNF)
-
-*Disponibilidad y Continuidad*
-
-* *RNF-A1:* Disponibilidad del sistema central *≥ 99,95%* mensual.
-* *RNF-A2:* *RPO ≤ 5 min, **RTO ≤ 30 min* para servicios críticos (ingesta de eventos, motor de reglas, botón de pánico).
-
-*Rendimiento y Escalabilidad*
-
-* *RNF-P1:* Procesamiento de señal en central *< 2 s* P95.
-* *RNF-P2:* Activación de nuevas reglas *< 5 s* desde publicación a vigencia.
-* *RNF-P3:* Login *≤ 3 s* P95; consultas de tablero *≤ 2 s* P95.
-* *RNF-P4:* Soportar *10.000 señales/min* sostenido y *50.000 señales/min* en picos de 10 min, sin pérdida de eventos.
-* *RNF-P5:* Escalamiento horizontal automático basado en cola y métricas.
-
-*Seguridad y Privacidad*
-
-* *RNF-S1:* *Cifrado en tránsito (TLS 1.2+)* y *en reposo (AES-256 o equivalente)*.
-* *RNF-S2:* *MFA* para administración y para acciones sensibles (p. ej., publicar reglas, ver historial de salud).
-* *RNF-S3:* *Segregación de datos por inquilino/cliente* (multi-tenant seguro) y *principio de mínimo privilegio*.
-* *RNF-S4:* *Registro y monitoreo de seguridad* (SIEM), detección de anomalías, alertas en tiempo real.
-* *RNF-S5:* Cumplimiento *LGPD/BR, **Habeas Data/CO, **GDPR* (si aplica), *HIPAA* parcial para datos de salud (signos vitales) según país.
-
-*Confiabilidad e Integridad*
-
-* *RNF-R1:* Entrega *al menos una vez* de eventos de sensores con *idempotencia* en el procesamiento.
-* *RNF-R2:* *No pérdida* de eventos bajo fallas aisladas (ack/redo/cola persistente), durabilidad *≥ 99,999%*.
-
-*Mantenibilidad y Operabilidad*
-
-* *RNF-M1:* Despliegues *blue/green* o *canary* sin downtime perceptible.
-* *RNF-M2:* Observabilidad: *logs estructurados, **métricas, **tracing distribuido*.
-* *RNF-M3:* Tiempo medio para detectar (MTTD) *< 5 min, tiempo medio de recuperación (MTTR) **< 30 min*.
-
-*Usabilidad y Accesibilidad*
-
-* *RNF-U1:* *WCAG 2.1 AA* en web; *latencia táctil* en móvil *< 100 ms*.
-* *RNF-U2:* Soporte *offline* degradado en app móvil para consulta reciente y disparo de pánico vía SMS/voz si no hay datos.
-
-*Compatibilidad e Internacionalización*
-
-* *RNF-I1:* Zonas horarias, formatos locales, multimoneda.
-* *RNF-I2:* Localización de notificaciones y plantillas por país.
-
----
-
 ## 4) Diez historias de usuario (con criterios de aceptación)
 
 *HU-01 – Registro y autenticación segura*
@@ -270,49 +204,6 @@ Impacto en la arquitectura: Bajo impacto directo, pero refuerza la necesidad de 
 
 ---
 
-## 6) Atributos de calidad derivados de los RNF
-
-* *Disponibilidad* (99,95%), *Confiabilidad* (no pérdida de eventos), *Rendimiento* (<2 s/ <5 s/ ≤2 s), *Escalabilidad* (10k–50k señales/min), *Seguridad* (confidencialidad/integridad/MFA), *Mantenibilidad* (despliegues sin downtime), *Observabilidad, **Usabilidad/Accesibilidad, **Portabilidad* (multi-región, multi-país), *Interoperabilidad* (autoridades, carriers), *Cumplimiento* (regulatorio/privacidad).
-
----
-
-## 7) ASR – Requisitos Arquitectónicamente Significativos (principales)
-
-1. *ASR-01 Alta disponibilidad 99,95%* para ingesta, reglas y pánico (multi-zona, failover automático).
-2. *ASR-02 Procesamiento de eventos en < 2 s P95* con colas y microservicios/event-driven.
-3. *ASR-03 Escalamiento a 50.000 señales/min* sin pérdida ni sobrecarga (backpressure, particionamiento).
-4. *ASR-04 Seguridad de extremo a extremo* (TLS, cifrado en reposo, MFA, IAM zero-trust, segregación tenant).
-5. *ASR-05 Consistencia e idempotencia* en el motor de reglas y notificaciones.
-6. *ASR-06 Entrega garantizada de notificaciones* con reintentos, fallback multi-canal y confirmación.
-7. *ASR-07 Soporte multi-país* (residencia de datos, i18n, husos horarios, plantillas locales).
-8. *ASR-08 Observabilidad y operabilidad* (SLOs, alertas, tracing, canary/blue-green).
-9. *ASR-09 Continuidad del botón de pánico* con rutas degradadas (SMS/voz) y rutas redundantes.
-10. *ASR-10 Publicación de reglas < 5 s* con pipeline CI/CD y cacheo distribuido.
-
----
-
-## 8) Priorización de ASR mediante escenarios de calidad
-
-*Metodología:* definición de escenarios (estímulo–entorno–respuesta–medida) y *MoSCoW* + puntaje (Impacto 1–5 × Riesgo 1–5).
-
-| ASR    | Escenario de calidad (resumen)                                                 | Medida de éxito                                      | MoSCoW     | Impacto | Riesgo | Puntaje |
-| ------ | ------------------------------------------------------------------------------ | ---------------------------------------------------- | ---------- | ------: | -----: | ------: |
-| ASR-09 | Corte de datos móviles; usuario activa pánico desde app → *fallback SMS/voz* | Entrega en ≤ 10 s, confirmación                      | *Must*   |       5 |      4 |  *20* |
-| ASR-01 | Falla zona primaria del cloud un sábado 02:00                                  | Recuperación automática sin pérdida, ≤ 1 min impacto | *Must*   |       5 |      4 |  *20* |
-| ASR-02 | Pico de 50k señales/min por 10 min                                             | P95 < 2 s, 0 pérdida                                 | *Must*   |       5 |      3 |  *15* |
-| ASR-04 | Intento de acceso a datos de otro cliente (tenant escape)                      | Bloqueado; auditado; 0 filtración                    | *Must*   |       5 |      3 |  *15* |
-| ASR-10 | Publicar 1.000 reglas nuevas                                                   | Vigentes < 5 s                                       | *Should* |       4 |      3 |      12 |
-| ASR-06 | Caída proveedor SMS primario                                                   | Failover a secundario en < 5 s                       | *Should* |       4 |      2 |       8 |
-| ASR-07 | Apertura en nuevo país con ley de residencia                                   | Datos locales, llaves por región                     | *Should* |       4 |      2 |       8 |
-| ASR-08 | Fuga de memoria en servicio de reglas                                          | Detección por SLO; rollback < 15 min                 | *Should* |       3 |      2 |       6 |
-| ASR-05 | Reintento de eventos duplicados                                                | Procesamiento idempotente                            | *Should* |       3 |      2 |       6 |
-
-*Escenarios detallados (ejemplos):*
-
-* *Disponibilidad/Pánico:* Cuando un usuario pulsa pánico sin datos móviles, entonces la app usa SMS/voz al gateway redundante y la central registra y despacha, medido por confirmación ≤ 10 s y tasa de éxito ≥ 99,9%.
-* *Rendimiento/Señales:* Cuando se duplican eventos por rebote de red, entonces el pipeline deduplica por *eventId* y ventana de 5 min, medido por 0 acciones duplicadas.
-
----
 
 ## 9) Vista de Arquitectura – Contexto (estilo C4 Nível 1)
 
@@ -399,11 +290,3 @@ Impacto en la arquitectura: Bajo impacto directo, pero refuerza la necesidad de 
 * *Residencia de datos por país* → Data domains por región + KMS regional.
 * *Suplantación de identidad* → MFA, detección de riesgo, notificación de sesiones nuevas.
 * *Falsos positivos/negativos de sensores* → Correlación multi-sensor, calibración, pruebas A/B.
-
----
-
-### Anexos (para discusión con el profesor)
-
-* Validar *ASR* y sus prioridades.
-* Definir *tecnologías concretas* por capa según restricciones reales de ABC.
-* Ajustar *SLOs* y *métricas* por dominio.
